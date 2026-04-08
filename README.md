@@ -1,93 +1,181 @@
-# GymPoint - Landing Page
+# GymPoint Landing | ES / EN
 
-Este repositorio contiene el código fuente y documenta el desarrollo público de la página de aterrizaje (Landing Page) para la aplicación **GymPoint**.
+[Read in English](#english-version)
 
-This repository contains the source code and documents the public development of the Landing Page for the **GymPoint** application.
+Landing page desarrollada para presentar GymPoint como producto, comunicar criterio de diseño frontend y mostrar decisiones de implementación reales en un entorno de portfolio profesional.
+
+## Demo
+
+Deploy en Vercel: https://gympoint-landing.vercel.app
+
+## Contexto
+
+Este repositorio existe como una pieza separada para documentar de forma pública el proceso de desarrollo de la Landing de GymPoint.
+
+El repositorio oficial del producto completo se encuentra en:
+
+[GymPoint Official Repository](https://github.com/gonzaloogv/GymPoint)
+
+Allí vive el proyecto integral, incluyendo:
+
+- App móvil
+- Landing
+- Admin Web
+
+## Qué es este proyecto
+
+Una landing profesional construida con React + TypeScript para presentar el producto, reforzar identidad visual y servir como pieza de exhibición técnica para recruiters.
+
+## Qué demuestra técnicamente
+
+- arquitectura modular por secciones y componentes reutilizables
+- tipado fuerte con TypeScript
+- responsive design orientado a producto real
+- integración de servicios externos y formularios con fallback para demo
+
+## Stack
+
+- React
+- TypeScript
+- Vite
+- Tailwind CSS
+- Framer Motion
+- Mapbox GL
+- Web3Forms
+- Cloudinary
+
+## Features destacadas
+
+- Hero y secciones de producto pensadas para comunicar valor de forma clara y visual.
+- Sección `Features` con videos reales integrados como previews del producto.
+- Formulario `RegisterGymPage` con flujo multi-step, validaciones, integración con mapa y fallback de envío pensado para funcionar también en entornos demo.
+- Componentización orientada a escalabilidad y mantenimiento.
+
+## Capturas
+
+### Home
+
+![Home Preview](public/readme/home.PNG)
+
+### Features
+
+![Features Preview](public/readme/featuresSection.PNG)
+
+### Register Gym Page
+
+![Register Gym Page Preview](public/readme/registerGymPage.PNG)
+
+## Estructura general
+
+- `src/components`: bloques de UI, layout, secciones y formulario
+- `src/pages`: páginas principales de la app
+- `src/hooks`: lógica reutilizable de estado, tema y envío
+- `src/data`: contenido estructurado para la landing
+- `src/assets`: imágenes y videos del proyecto
+
+## Cómo iniciar el proyecto
+
+1. Clona el repositorio.
+2. Configura el archivo `.env` tomando como referencia `.env-example`.
+3. Instala dependencias:
+
+```bash
+npm install
+```
+
+4. Inicia el servidor de desarrollo:
+
+```bash
+npm run dev
+```
+
+## Autor
+
+Nahuel Nicolás Noir
+
+[![Email](https://img.shields.io/badge/Email-Contact-red?style=for-the-badge&logo=gmail&logoColor=white)](mailto:nicolasnoir91@gmail.com)
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-Profile-blue?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/nahuelnicolasnoir/)
 
 ---
 
-## ES Español
+## English Version
 
-### Sobre este Proyecto
+Landing page built to present GymPoint as a product, communicate frontend design judgment, and showcase real implementation decisions in a professional portfolio context.
 
-El objetivo principal de este repositorio es documentar de manera abierta y transparente el proceso de desarrollo del frontend web para **GymPoint**.
+## Demo
 
-El proyecto completo de GymPoint (que incluye backend, base de datos y la aplicación móvil) se encuentra actualmente en un [**repositorio privado**](https://github.com/gonzaloogv/GymPoint). Dicho repositorio se hará público una vez que el producto sea lanzado a producción.
+Vercel deployment: https://gympoint-landing.vercel.app
 
-La creación de este espacio público busca:
+## Context
 
-* **Ofrecer visibilidad** sobre el proceso de construcción de la interfaz.
-* Servir como una **pieza de portafolio** que demuestra las tecnologías y metodologías aplicadas.
-* Mantener un historial de commits limpio y enfocado exclusivamente en el desarrollo de la landing page.
+This repository exists as a separate public space to document the development process of the GymPoint landing page.
 
-### Stack Tecnológico
+The official repository for the full product is:
 
-* **Framework:** React
-* **Lenguaje:** TypeScript
-* **Bundler:** Vite
-* **Estilos:** Tailwind CSS
+[GymPoint Official Repository](https://github.com/gonzaloogv/GymPoint)
 
-### Cómo Empezar
+That repository contains the complete project, including:
 
-Si deseas ejecutar este proyecto de forma local, sigue estos pasos:
+- Mobile app
+- Landing
+- Web admin
 
-1.  **Clona el repositorio:**
-    ```bash
-    git clone https://github.com/nanonoir/gympoint-landing
-    ```
-2.  **Navega al directorio del proyecto:**
-    ```bash
-    cd gympoint-landing
-    ```
-3.  **Instala las dependencias:**
-    ```bash
-    npm install
-    ```
-4.  **Ejecuta el servidor de desarrollo:**
-    ```bash
-    npm run dev
-    ```
+## What this project is
 
----
+A professional landing page built with React + TypeScript to present the product, reinforce visual identity, and serve as a technical portfolio piece for recruiters.
 
-## EN English
+## What it demonstrates technically
 
-### About This Project
+- modular architecture based on sections and reusable components
+- strong typing with TypeScript
+- responsive design oriented to a real product experience
+- external service integration and form fallback behavior for demo environments
 
-The main purpose of this repository is to openly and transparently document the web frontend development process for **GymPoint**.
+## Stack
 
-The complete GymPoint project (which includes the backend, database, and mobile application) is currently hosted in a [**private repository**](https://github.com/gonzaloogv/GymPoint). That repository will be made public once the product is released to production.
+- React
+- TypeScript
+- Vite
+- Tailwind CSS
+- Framer Motion
+- Mapbox GL
+- Web3Forms
+- Cloudinary
 
-This public space was created to:
+## Highlighted features
 
-* **Provide visibility** into the interface construction process.
-* Serve as a **portfolio piece** showcasing the applied technologies and methodologies.
-* Maintain a clean and focused commit history exclusively for the landing page development.
+- Hero and product sections designed to communicate value clearly and visually.
+- `Features` section with real product videos integrated as previews.
+- `RegisterGymPage` form with multi-step flow, validations, map integration, and a submission fallback designed to keep working in demo environments.
+- Component structure focused on scalability and maintainability.
 
-### Tech Stack
+## Project structure
 
-* **Framework:** React
-* **Language:** TypeScript
-* **Bundler:** Vite
-* **Styling:** Tailwind CSS
+- `src/components`: UI blocks, layout, sections, and form components
+- `src/pages`: main application pages
+- `src/hooks`: reusable logic for state, theme, and submission flow
+- `src/data`: structured content for the landing
+- `src/assets`: project images and videos
 
-### Getting Started
+## How to run the project
 
-If you wish to run this project locally, follow these steps:
+1. Clone the repository.
+2. Configure the `.env` file using `.env-example` as reference.
+3. Install dependencies:
 
-1.  **Clone the repository:**
-    ```bash
-    git clone https://github.com/nanonoir/gympoint-landing
-    ```
-2.  **Navigate to the project directory:**
-    ```bash
-    cd gympoint-landing
-    ```
-3.  **Install dependencies:**
-    ```bash
-    npm install
-    ```
-4.  **Run the development server:**
-    ```bash
-    npm run dev
-    ```
+```bash
+npm install
+```
+
+4. Start the development server:
+
+```bash
+npm run dev
+```
+
+## Author
+
+Nahuel Nicolás Noir
+
+[![Email](https://img.shields.io/badge/Email-Contact-red?style=for-the-badge&logo=gmail&logoColor=white)](mailto:nicolasnoir91@gmail.com)
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-Profile-blue?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/nahuelnicolasnoir/)

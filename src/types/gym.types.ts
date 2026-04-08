@@ -17,7 +17,9 @@ export interface GymFormData {
 
   attributes: {
     photos: string[];
-    training_types: string[];
+    equipment: Record<string, Array<{ name: string; quantity: number }>>; // Equipamiento categorizado
+    services: string[]; // Servicios/tipos de entrenamiento
+    rules: string[]; // Reglas del gimnasio
   };
   pricing: {
     monthly: number | null;
@@ -28,6 +30,7 @@ export interface GymFormData {
   description: string;
   schedule: DaySchedule[];
   amenities: string[];
+  trial_allowed?: boolean;
 }
 
 export interface DaySchedule {
@@ -53,14 +56,22 @@ export const TRAINING_TYPES = [
 export const AMENITIES = [
   'Duchas',
   'Lockers',
-  'Wi-Fi',
+  'WiFi',
   'Estacionamiento',
-  'Vestuarios',
   'Aire Acondicionado',
-  'Entrenadores Personales',
+  'Vestuarios',
+  'Agua Potable',
+  'Entrenador Personal',
   'Clases Grupales',
-  'Máquinas de Última Generación',
-  'Bar Saludable',
+  'Nutricionista',
+  'Sauna',
+  'Piscina',
+  'Máquinas Cardio',
+  'Pesas Libres',
+  'Máquinas de Fuerza',
+  'Área Funcional',
+  'Barras y Discos',
+  'Mancuernas',
 ] as const;
 
 export const DAYS_OF_WEEK = [
@@ -73,6 +84,6 @@ export const DAYS_OF_WEEK = [
   'domingo',
 ] as const;
 
-export type TrainingType = typeof TRAINING_TYPES[number];
-export type Amenity = typeof AMENITIES[number];
-export type DayOfWeek = typeof DAYS_OF_WEEK[number];
+export type TrainingType = (typeof TRAINING_TYPES)[number];
+export type Amenity = (typeof AMENITIES)[number];
+export type DayOfWeek = (typeof DAYS_OF_WEEK)[number];

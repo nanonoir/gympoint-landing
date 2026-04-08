@@ -2,7 +2,7 @@ import React from 'react';
 import { FaInstagram, FaTiktok, FaYoutube, FaLinkedin } from 'react-icons/fa';
 import { useTheme } from "../../hooks";
 import { footerSections } from '../../data';
-import { NavHashLink } from 'react-router-hash-link';
+import { HashLink } from 'react-router-hash-link';
 
 const isExternalLink = (href: string) => {
     return href.startsWith('http://') || href.startsWith('https://');
@@ -24,10 +24,10 @@ export const Footer: React.FC = () => {
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
                 
                 <div className="flex justify-end space-x-6 mb-8">
-                    <a href="https://instagram.com/gympoint" target="_blank" className={`${iconHoverColor} transition-colors`}><FaInstagram size={24} /></a>
-                    <a href="https://tiktok.com/gympoint" target="_blank" className={`${iconHoverColor} transition-colors`}><FaTiktok size={24} /></a>
-                    <a href="https://youtube.com/gympoint" target="_blank" className={`${iconHoverColor} transition-colors`}><FaYoutube size={24} /></a>
-                    <a href="https://linkedin.com/gympoint" target="_blank" className={`${iconHoverColor} transition-colors`}><FaLinkedin size={24} /></a>
+                    <a href="https://instagram.com/gympoint_app" target="_blank" className={`${iconHoverColor} transition-colors`}><FaInstagram size={24} /></a>
+                    <a href="#" target="_blank" className={`${iconHoverColor} transition-colors`}><FaTiktok size={24} /></a>
+                    <a href="#" target="_blank" className={`${iconHoverColor} transition-colors`}><FaYoutube size={24} /></a>
+                    <a href="#" target="_blank" className={`${iconHoverColor} transition-colors`}><FaLinkedin size={24} /></a>
                 </div>
 
                 <hr className={borderColor} />
@@ -51,13 +51,13 @@ export const Footer: React.FC = () => {
                                                 {link.name}
                                             </a>
                                         ) : (
-                                            <NavHashLink
+                                            <HashLink
                                                 smooth
                                                 to={link.href}
                                                 className={`${hoverColor} transition-colors`}
                                             >
                                                 {link.name}
-                                            </NavHashLink>
+                                            </HashLink>
                                         )}
                                     </li>
                                 ))}
@@ -79,7 +79,7 @@ export const Footer: React.FC = () => {
                 
                 <div className="pt-8 flex flex-col sm:flex-row justify-between items-center text-sm">
                     <div className="flex flex-col sm:flex-row items-center space-y-4 sm:space-y-0 sm:space-x-6">
-                       <a href="https://www.apple.com/ar/ios/app-store/" target="_blank" className={`font-semibold ${primaryLinkColor}`}>Descargar App</a>
+                       <a href="https://expo.dev/artifacts/eas/cT6FmYtcD3xZ2UUFE6jYz6.apk" target="_blank" className={`font-semibold ${primaryLinkColor}`}>Descargar App</a>
                     </div>
                     <p className="mt-4 sm:mt-0">
                         &copy;{new Date().getFullYear()} GymPoint. Todos los derechos reservados.

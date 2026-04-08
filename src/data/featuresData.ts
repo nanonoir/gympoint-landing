@@ -1,3 +1,8 @@
+import mapaVideo from '../assets/vids/Mapa.mp4';
+import progresoVideo from '../assets/vids/Progreso.mp4';
+import recompensasVideo from '../assets/vids/Recompensas.mp4';
+import rutinasVideo from '../assets/vids/Rutinas.mp4';
+
 export interface FeatureContent {
   id: string;
   title: string;
@@ -7,7 +12,8 @@ export interface FeatureContent {
     description: string;
   };
   mediaType: 'video' | 'image';
-  mediaUrl?: string;
+  mediaUrl: string;
+  mediaLabel: string;
 }
 
 export const featuresContent: FeatureContent[] = [
@@ -20,6 +26,8 @@ export const featuresContent: FeatureContent[] = [
       description: 'de los usuarios ahorro tiempo para encontrar su primer gimnasio o uno nuevo que se adapta a sus necesidades'
     },
     mediaType: 'video',
+    mediaUrl: mapaVideo,
+    mediaLabel: 'Mapa',
   },
   {
     id: 'routine',
@@ -30,6 +38,8 @@ export const featuresContent: FeatureContent[] = [
       description: 'logra comprender su progreso y seguir mejorando su entrenamiento (cargas, repeticiones, resistencia)'
     },
     mediaType: 'video',
+    mediaUrl: rutinasVideo,
+    mediaLabel: 'Rutinas',
   },
   {
     id: 'progress',
@@ -40,6 +50,8 @@ export const featuresContent: FeatureContent[] = [
       description: 'de los usuarios noto sus puntos debiles y que grupo muscular deberia mejorar'
     },
     mediaType: 'video',
+    mediaUrl: progresoVideo,
+    mediaLabel: 'Progreso',
   },
   {
     id: 'streak',
@@ -50,5 +62,7 @@ export const featuresContent: FeatureContent[] = [
       description: 'de los usuarios afirma divertirse mejorando su racha y compitiendo con sus amigos y colegas'
     },
     mediaType: 'video',
+    mediaUrl: recompensasVideo,
+    mediaLabel: 'Recompensas',
   }
 ];

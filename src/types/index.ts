@@ -1,7 +1,6 @@
 export * from './ui/index'
 export * from './theme.types'
 export * from './layout.types'
-export * from './map.types'
 export * from './socialMedia.types'
 export * from './contact.types'
 export * from './gym.types'

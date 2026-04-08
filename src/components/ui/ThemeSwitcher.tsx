@@ -17,7 +17,7 @@ export const ThemeSwitcher = () => {
                 className="sr-only peer"
             />
             
-            <span className="absolute inset-0 rounded-full bg-gray-300 peer-checked:bg-gray-700 transition-colors duration-300"></span>
+            <span className="absolute inset-0 rounded-full bg-gray-400 peer-checked:bg-gray-700 transition-colors duration-300"></span>
             
             <span className="absolute top-1 left-1 w-6 h-6 rounded-full bg-white shadow-md transform transition-transform duration-300 peer-checked:translate-x-8 flex items-center justify-center">
                 {theme === 'light' ? (

@@ -1,11 +1,10 @@
 import { forwardRef } from 'react';
 import { motion } from 'framer-motion';
-import { Heading, Paragraph, Button, DemoButton } from '../ui';
-import { mainContainer, fadeInUp, mapVariants } from '../../animations/variants';
-import { useMap, useScrollDirection } from '../../hooks';
+import { Heading, Paragraph, Button } from '../ui';
+import { mainContainer, fadeInUp } from '../../animations/variants';
+import { useScrollDirection } from '../../hooks';
 
 export const Hero = forwardRef<HTMLElement>((_, ref) => {
-    const { isMapOpen } = useMap();
     const direction = useScrollDirection();
 
     return (
@@ -39,26 +38,11 @@ export const Hero = forwardRef<HTMLElement>((_, ref) => {
                     className="flex gap-4 justify-center flex-wrap"
                     variants={fadeInUp}
                 >
-                    <DemoButton size="lg" className="uppercase" />
-                        <Button variant="secondary" size="lg">
-                            <a href="https://www.apple.com/ar/ios/app-store/" target="_blank">
-                                DESCARGAR APP
-                            </a>
-                        </Button>
-                </motion.div>
-
-                <motion.div
-                    id='map'
-                    initial="hidden"
-                    animate={isMapOpen ? "visible" : "hidden"}
-                    variants={mapVariants}
-                    style={{ overflow: 'hidden' }}
-                >
-                    <div className="bg-gray-200 rounded-lg h-96 flex items-center justify-center">
-                        <Paragraph color="muted" align="center">
-                            [Componente de Mapa - Placeholder]
-                        </Paragraph>
-                    </div>
+                    <Button variant="secondary" size="lg">
+                        <a href="https://expo.dev/artifacts/eas/cT6FmYtcD3xZ2UUFE6jYz6.apk" target="_blank">
+                            DESCARGAR APP
+                        </a>
+                    </Button>
                 </motion.div>
             </div>
         </motion.section>

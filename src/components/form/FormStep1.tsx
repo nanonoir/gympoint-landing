@@ -43,8 +43,8 @@ export const FormStep1: React.FC<FormStep1Props> = ({ formData, updateField }) =
   const handleLocationChange = (data: {
     address: string;
     city: string;
-    latitude: number;
-    longitude: number;
+    latitude: number | null;
+    longitude: number | null;
   }) => {
     updateField('location.address', data.address);
     updateField('location.city', data.city);
@@ -78,14 +78,13 @@ export const FormStep1: React.FC<FormStep1Props> = ({ formData, updateField }) =
 
       {/* Email */}
       <Input
-        label="Correo electrónico de contacto *"
+        label="Correo electrónico de contacto"
         type="email"
         value={formData.contact.email}
         onChange={handleEmailChange}
         placeholder="info@gimnasio.com"
         error={errors.email}
-        helperText={errors.email ? '' : 'Email principal de contacto'}
-        required
+        helperText={errors.email ? '' : 'Email de contacto (opcional)'}
       />
 
       {/* Teléfono */}
@@ -99,13 +98,6 @@ export const FormStep1: React.FC<FormStep1Props> = ({ formData, updateField }) =
         helperText={errors.phone ? '' : 'Número de contacto del gimnasio'}
         required
       />
-
-      {/* Indicador de campos obligatorios */}
-      <div className="bg-blue-50 dark:bg-blue-900/20 p-4 rounded-lg">
-        <p className="text-sm text-blue-800 dark:text-blue-200">
-          <strong>Nota:</strong> Los campos marcados con <span className="text-red-500">*</span> son obligatorios para continuar.
-        </p>
-      </div>
     </div>
   );
 };

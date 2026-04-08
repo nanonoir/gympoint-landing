@@ -1,4 +1,4 @@
-import { NavHashLink } from "react-router-hash-link"
+import { HashLink } from "react-router-hash-link"
 import { Button, Logo } from "../ui"
 import { ThemeSwitcher } from "../ui"
 import { useEffect, useState } from "react";
@@ -6,7 +6,6 @@ import { closeMenuIcon, menuIcon } from "../../assets/imgs";
 import { useTheme } from "../../hooks";
 import { Container } from "./Container";
 import { useScrollDirection } from "../../hooks/useScrollDirection";
-import { DemoButton } from "../ui/DemoButton";
 import { motion, AnimatePresence } from "framer-motion";
 import { menuLinkItem, menuLinksContainer, menuOverlayVariants } from "../../animations/variants";
 
@@ -55,11 +54,11 @@ export const Header = () => {
             `}
         >
             <Container className="flex items-center w-full gap-8">
-                <Logo to="#home"/>
+                <Logo to="#hero" size="xs"/>
 
                 <nav className="hidden md:flex items-center gap-6">
                     {navLinks.map((link) => (
-                        <NavHashLink
+                        <HashLink
                             key={link.href}
                             smooth
                             to={link.href}
@@ -72,7 +71,7 @@ export const Header = () => {
                             `} 
                         >
                             {link.label}
-                        </NavHashLink>
+                        </HashLink>
                     ))}
                 </nav>
 
@@ -80,11 +79,10 @@ export const Header = () => {
                     <ThemeSwitcher />
                     <div className="hidden sm:flex gap-2">
                         <Button variant="secondary" size="sm">
-                            <a href="https://www.apple.com/ar/ios/app-store/" target="_blank">
+                            <a href="https://expo.dev/artifacts/eas/cT6FmYtcD3xZ2UUFE6jYz6.apk" target="_blank">
                                 Descargar App
                             </a>
                         </Button>
-                        <DemoButton size="sm" />
                     </div>
 
                     <button
@@ -122,14 +120,14 @@ export const Header = () => {
                             >
                                 {navLinks.map((link) => (
                                     <motion.div key={link.href} variants={menuLinkItem}>
-                                        <NavHashLink 
+                                        <HashLink 
                                             smooth 
                                             to={link.href} 
                                             onClick={closeMenu}
                                             className="text-2xl"
                                         >
                                             {link.label}
-                                        </NavHashLink>
+                                        </HashLink>
                                     </motion.div>
                                 ))}
                             </motion.div>
@@ -140,12 +138,8 @@ export const Header = () => {
                                 animate={{ opacity: 1, scale: 1 }}
                                 transition={{ delay: 0.5, duration: 0.3 }}
                             >
-                                <DemoButton 
-                                    size="sm" 
-                                    onAdditionalClick={closeMenuDelayed}
-                                />
                                 <Button variant="primary">
-                                    <a href="https://www.apple.com/ar/ios/app-store/" target="_blank">
+                                    <a href="https://expo.dev/artifacts/eas/cT6FmYtcD3xZ2UUFE6jYz6.apk" target="_blank" onClick={closeMenuDelayed}>
                                         Descargar App
                                     </a>
                                 </Button>

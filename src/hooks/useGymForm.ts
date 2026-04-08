@@ -3,17 +3,27 @@ import type { GymFormData, DaySchedule } from '../types/gym.types.ts';
 
 const STORAGE_KEY = 'gympoint_form_draft';
 
-const getInitialFormData = (): GymFormData => {
-  const saved = localStorage.getItem(STORAGE_KEY);
-  if (saved) {
-    try {
-      return JSON.parse(saved);
-    } catch (e) {
-      console.error('Error parsing saved form data:', e);
-    }
-  }
+const getDefaultSchedule = (): DaySchedule[] => {
+  const days: DaySchedule['day'][] = [
+    'lunes',
+    'martes',
+    'miércoles',
+    'jueves',
+    'viernes',
+    'sábado',
+    'domingo',
+  ];
 
-  return {
+  return days.map((day) => ({
+    day,
+    opens: '07:00',
+    closes: '22:00',
+    is_open: true,
+  }));
+};
+
+const getInitialFormData = (): GymFormData => {
+  const defaultData: GymFormData = {
     name: '',
     location: {
       address: '',
@@ -31,7 +41,9 @@ const getInitialFormData = (): GymFormData => {
     },
     attributes: {
       photos: [],
-      training_types: [],
+      equipment: {}, // Objeto categorizado
+      services: [], // Array de servicios/tipos
+      rules: [], // Array de reglas
     },
     pricing: {
       monthly: null,
@@ -41,17 +53,44 @@ const getInitialFormData = (): GymFormData => {
     description: '',
     schedule: getDefaultSchedule(),
     amenities: [],
+    trial_allowed: false,
   };
-};
 
-const getDefaultSchedule = (): DaySchedule[] => {
-  const days = ['lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado', 'domingo'];
-  return days.map(day => ({
-    day,
-    opens: '07:00',
-    closes: '22:00',
-    is_open: true,
-  }));
+  const saved = localStorage.getItem(STORAGE_KEY);
+  if (saved) {
+    try {
+      const parsedData = JSON.parse(saved);
+      return {
+        ...defaultData,
+        ...parsedData,
+        attributes: {
+          ...defaultData.attributes,
+          ...(parsedData.attributes || {}),
+        },
+        contact: {
+          ...defaultData.contact,
+          ...(parsedData.contact || {}),
+          social_media: {
+            ...defaultData.contact.social_media,
+            ...(parsedData.contact?.social_media || {}),
+          },
+        },
+        location: {
+          ...defaultData.location,
+          ...(parsedData.location || {}),
+        },
+        pricing: {
+          ...defaultData.pricing,
+          ...(parsedData.pricing || {}),
+        },
+        amenities: parsedData.amenities || [],
+      };
+    } catch (e) {
+      console.error('Error parsing saved form data:', e);
+    }
+  }
+
+  return defaultData;
 };
 
 export const useGymForm = () => {
@@ -63,9 +102,9 @@ export const useGymForm = () => {
   }, [formData]);
 
   const updateField = (path: string, value: any) => {
-    setFormData(prev => {
+    setFormData((prev) => {
       const keys = path.split('.');
-      const updated = { ...prev };
+      const updated: any = { ...prev };
       let current: any = updated;
 
       for (let i = 0; i < keys.length - 1; i++) {
@@ -78,29 +117,25 @@ export const useGymForm = () => {
     });
   };
 
-const isStep1Complete = () => {
-  const { name, location, contact } = formData;
-  
-  return !!(
-    name.trim() &&
-    location.address.trim() &&
-    location.city.trim() &&
-    location.latitude !== null &&
-    location.longitude !== null &&
-    contact.email.trim() &&
-    contact.phone.trim()
-  );
-};
+  const isStep1Complete = () => {
+    const { name, location, contact } = formData;
+    const hasCoordinates = location.latitude !== null && location.longitude !== null;
+
+    return !!(
+      name.trim() &&
+      location.address.trim() &&
+      location.city.trim() &&
+      contact.phone.trim() &&
+      hasCoordinates
+    );
+  };
 
   const clearDraft = () => {
     localStorage.removeItem(STORAGE_KEY);
     setFormData(getInitialFormData());
   };
 
-  const exportJSON = () => {
-    return JSON.stringify(formData, null, 2);
-  };
-  
+  const exportJSON = () => JSON.stringify(formData, null, 2);
 
   return {
     formData,

@@ -1,6 +1,6 @@
 import { motion } from 'framer-motion';
 import { testimonialsData } from '../../data/testimonialsData';
-import { Heading, Card, StarRating, Button, DemoButton } from '../ui';
+import { Heading, Card, StarRating, Button } from '../ui';
 import { useScrollDirection } from '../../hooks';
 import { mainContainer, fadeInUp, secondaryContainer, fadeInLeft } from '../../animations/variants';
 
@@ -47,7 +47,6 @@ export const Testimonials: React.FC = () => {
                     className="flex gap-4 justify-center flex-wrap"
                     variants={fadeInUp}
                 >
-                    <DemoButton size='lg' className='uppercase'/>
                     <Button variant="secondary" size="lg">
                         <a href="https://www.apple.com/ar/ios/app-store/" target="_blank">
                             DESCARGAR APP
