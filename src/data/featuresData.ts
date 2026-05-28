@@ -1,7 +1,16 @@
-import mapaVideo from '../assets/vids/Mapa.mp4';
-import progresoVideo from '../assets/vids/Progreso.mp4';
-import recompensasVideo from '../assets/vids/Recompensas.mp4';
-import rutinasVideo from '../assets/vids/Rutinas.mp4';
+import { featureVideos } from '../assets/vids';
+
+interface FeatureVideoMedia {
+  type: 'video';
+  poster: string;
+  webm: string;
+  mp4: string;
+}
+
+interface FeatureImageMedia {
+  type: 'image';
+  src: string;
+}
 
 export interface FeatureContent {
   id: string;
@@ -11,8 +20,7 @@ export interface FeatureContent {
     number: string;
     description: string;
   };
-  mediaType: 'video' | 'image';
-  mediaUrl: string;
+  media: FeatureVideoMedia | FeatureImageMedia;
   mediaLabel: string;
 }
 
@@ -25,8 +33,10 @@ export const featuresContent: FeatureContent[] = [
       number: '99%',
       description: 'de los usuarios ahorro tiempo para encontrar su primer gimnasio o uno nuevo que se adapta a sus necesidades'
     },
-    mediaType: 'video',
-    mediaUrl: mapaVideo,
+    media: {
+      type: 'video',
+      ...featureVideos.mapa,
+    },
     mediaLabel: 'Mapa',
   },
   {
@@ -37,8 +47,10 @@ export const featuresContent: FeatureContent[] = [
       number: '47%',
       description: 'logra comprender su progreso y seguir mejorando su entrenamiento (cargas, repeticiones, resistencia)'
     },
-    mediaType: 'video',
-    mediaUrl: rutinasVideo,
+    media: {
+      type: 'video',
+      ...featureVideos.rutinas,
+    },
     mediaLabel: 'Rutinas',
   },
   {
@@ -49,8 +61,10 @@ export const featuresContent: FeatureContent[] = [
       number: '52%',
       description: 'de los usuarios noto sus puntos debiles y que grupo muscular deberia mejorar'
     },
-    mediaType: 'video',
-    mediaUrl: progresoVideo,
+    media: {
+      type: 'video',
+      ...featureVideos.progreso,
+    },
     mediaLabel: 'Progreso',
   },
   {
@@ -61,8 +75,10 @@ export const featuresContent: FeatureContent[] = [
       number: '64%',
       description: 'de los usuarios afirma divertirse mejorando su racha y compitiendo con sus amigos y colegas'
     },
-    mediaType: 'video',
-    mediaUrl: recompensasVideo,
+    media: {
+      type: 'video',
+      ...featureVideos.recompensas,
+    },
     mediaLabel: 'Recompensas',
   }
 ];

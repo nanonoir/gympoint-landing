@@ -87,7 +87,11 @@ export const ScheduleEditor: React.FC<ScheduleEditorProps> = ({ schedule, onChan
     onChange(newSchedule);
   };
 
-  const updateDay = (index: number, field: keyof DaySchedule, value: any) => {
+  const updateDay = <Field extends keyof DaySchedule>(
+    index: number,
+    field: Field,
+    value: DaySchedule[Field]
+  ) => {
     const newSchedule = [...schedule];
     newSchedule[index] = {
       ...newSchedule[index],

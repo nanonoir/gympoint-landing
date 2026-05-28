@@ -2,6 +2,7 @@ import { motion } from 'framer-motion';
 import { Heading, Paragraph } from '../ui';
 import type { FeatureItemProps } from '../../types';
 import { fadeInLeft, fadeInRight } from '../../animations/variants';
+import { LazyFeatureVideo } from './LazyFeatureVideo';
 
 export const FeatureItem: React.FC<FeatureItemProps> = ({ feature, reverse }) => {
     return (
@@ -43,22 +44,17 @@ export const FeatureItem: React.FC<FeatureItemProps> = ({ feature, reverse }) =>
               </div>
 
               <div className="overflow-hidden rounded-[1.5rem] bg-slate-950 ring-1 ring-slate-900/10">
-                {feature.mediaType === 'video' ? (
-                  <video
-                    key={feature.mediaUrl}
-                    className="aspect-[9/19] w-full object-cover"
-                    src={feature.mediaUrl}
-                    autoPlay
-                    loop
-                    muted
-                    playsInline
-                    preload="metadata"
-                    aria-label={`Vista previa de ${feature.mediaLabel} en GymPoint`}
+                {feature.media.type === 'video' ? (
+                  <LazyFeatureVideo
+                    poster={feature.media.poster}
+                    webmSrc={feature.media.webm}
+                    mp4Src={feature.media.mp4}
+                    label={feature.mediaLabel}
                   />
                 ) : (
                   <img
                     className="aspect-[9/19] w-full object-cover"
-                    src={feature.mediaUrl}
+                    src={feature.media.src}
                     alt={`Vista previa de ${feature.mediaLabel} en GymPoint`}
                   />
                 )}
