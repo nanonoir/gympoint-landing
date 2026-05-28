@@ -1,15 +1,24 @@
 import { useState } from 'react';
 import validator from 'validator';
 import { Input } from '../ui/Input';
-import type { GymFormData, UpdateGymFormField } from '../../types/gym.types';
+import type { GymFormData } from '../../types/gym.types';
 import { LocationInput } from '../ui/LocationInput';
 
 interface FormStep1Props {
   formData: GymFormData;
-  updateField: UpdateGymFormField;
+  updateName: (name: GymFormData['name']) => void;
+  updateLocation: (location: GymFormData['location']) => void;
+  updateContactEmail: (email: GymFormData['contact']['email']) => void;
+  updateContactPhone: (phone: GymFormData['contact']['phone']) => void;
 }
 
-export const FormStep1: React.FC<FormStep1Props> = ({ formData, updateField }) => {
+export const FormStep1: React.FC<FormStep1Props> = ({
+  formData,
+  updateName,
+  updateLocation,
+  updateContactEmail,
+  updateContactPhone,
+}) => {
   const [errors, setErrors] = useState({
     name: '',
     email: '',
@@ -18,7 +27,7 @@ export const FormStep1: React.FC<FormStep1Props> = ({ formData, updateField }) =
 
   const handleEmailChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const value = e.target.value;
-    updateField('contact.email', value);
+    updateContactEmail(value);
     
     if (value && !validator.isEmail(value)) {
       setErrors(prev => ({ ...prev, email: 'Email inválido' }));
@@ -29,7 +38,7 @@ export const FormStep1: React.FC<FormStep1Props> = ({ formData, updateField }) =
 
   const handlePhoneChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const value = e.target.value;
-    updateField('contact.phone', value);
+    updateContactPhone(value);
     
     const phoneRegex = /^(\+54)?[\s]?[\d\s]{8,15}$/;
     if (value && !phoneRegex.test(value)) {
@@ -46,10 +55,7 @@ export const FormStep1: React.FC<FormStep1Props> = ({ formData, updateField }) =
     latitude: number | null;
     longitude: number | null;
   }) => {
-    updateField('location.address', data.address);
-    updateField('location.city', data.city);
-    updateField('location.latitude', data.latitude);
-    updateField('location.longitude', data.longitude);
+    updateLocation(data);
   };
 
   return (
@@ -59,7 +65,7 @@ export const FormStep1: React.FC<FormStep1Props> = ({ formData, updateField }) =
         label="¿Cómo se llama el gimnasio? *"
         type="text"
         value={formData.name}
-        onChange={(e) => updateField('name', e.target.value)}
+        onChange={(e) => updateName(e.target.value)}
         placeholder="Ej: FitCenter Norte"
         helperText="Nombre oficial del gimnasio"
         required

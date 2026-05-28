@@ -1,15 +1,26 @@
 import { Input } from '../ui/Input';
-import type { GymFormData, UpdateGymFormField } from '../../types/gym.types';
+import type { GymFormData } from '../../types/gym.types';
 import { TRAINING_TYPES } from '../../types/gym.types';
 import { useTheme } from '../../hooks';
 import { PhotoUploader, TagInput, EquipmentInput } from '../ui';
 
 interface FormStep2Props {
   formData: GymFormData;
-  updateField: UpdateGymFormField;
+  updatePhotos: (photos: GymFormData['attributes']['photos']) => void;
+  updateEquipment: (equipment: GymFormData['attributes']['equipment']) => void;
+  updateServices: (services: GymFormData['attributes']['services']) => void;
+  updateRules: (rules: GymFormData['attributes']['rules']) => void;
+  updatePricing: (field: keyof GymFormData['pricing'], value: number | null) => void;
 }
 
-export const FormStep2: React.FC<FormStep2Props> = ({ formData, updateField }) => {
+export const FormStep2: React.FC<FormStep2Props> = ({
+  formData,
+  updatePhotos,
+  updateEquipment,
+  updateServices,
+  updateRules,
+  updatePricing,
+}) => {
   const { theme } = useTheme();
 
   return (
@@ -32,7 +43,7 @@ export const FormStep2: React.FC<FormStep2Props> = ({ formData, updateField }) =
         </p>
         <PhotoUploader
           photos={formData.attributes.photos}
-          onPhotosChange={(photos) => updateField('attributes.photos', photos)}
+          onPhotosChange={updatePhotos}
           maxPhotos={1}
         />
       </div>
@@ -62,7 +73,7 @@ export const FormStep2: React.FC<FormStep2Props> = ({ formData, updateField }) =
         <TagInput
           label="Servicios"
           value={formData.attributes.services}
-          onChange={(services) => updateField('attributes.services', services)}
+          onChange={updateServices}
           placeholder="Ej: Funcional, CrossFit, Musculación..."
           helperText="Escribí el servicio y presioná Enter para agregarlo"
           suggestions={Array.from(TRAINING_TYPES)}
@@ -93,7 +104,7 @@ export const FormStep2: React.FC<FormStep2Props> = ({ formData, updateField }) =
         </p>
         <EquipmentInput
           value={formData.attributes.equipment}
-          onChange={(equipment) => updateField('attributes.equipment', equipment)}
+          onChange={updateEquipment}
         />
       </div>
 
@@ -122,7 +133,7 @@ export const FormStep2: React.FC<FormStep2Props> = ({ formData, updateField }) =
         <TagInput
           label="Reglas"
           value={formData.attributes.rules}
-          onChange={(rules) => updateField('attributes.rules', rules)}
+          onChange={updateRules}
           placeholder="Ej: Llevar toalla, Limpiar máquinas después de usar..."
           helperText="Escribí la regla y presioná Enter para agregarla"
           suggestions={[
@@ -159,7 +170,7 @@ export const FormStep2: React.FC<FormStep2Props> = ({ formData, updateField }) =
             type="number"
             value={formData.pricing.monthly || ''}
             onChange={(e) =>
-              updateField('pricing.monthly', e.target.value ? Number(e.target.value) : null)
+              updatePricing('monthly', e.target.value ? Number(e.target.value) : null)
             }
             placeholder="18000"
             helperText="Precio en pesos"
@@ -169,7 +180,7 @@ export const FormStep2: React.FC<FormStep2Props> = ({ formData, updateField }) =
             type="number"
             value={formData.pricing.weekly || ''}
             onChange={(e) =>
-              updateField('pricing.weekly', e.target.value ? Number(e.target.value) : null)
+              updatePricing('weekly', e.target.value ? Number(e.target.value) : null)
             }
             placeholder="6000"
             helperText="Precio en pesos"
@@ -179,7 +190,7 @@ export const FormStep2: React.FC<FormStep2Props> = ({ formData, updateField }) =
             type="number"
             value={formData.pricing.daily || ''}
             onChange={(e) =>
-              updateField('pricing.daily', e.target.value ? Number(e.target.value) : null)
+              updatePricing('daily', e.target.value ? Number(e.target.value) : null)
             }
             placeholder="2500"
             helperText="Precio en pesos"

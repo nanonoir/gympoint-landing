@@ -1,15 +1,26 @@
 import { Input } from '../ui/Input';
-import type { GymFormData, UpdateGymFormField } from '../../types/gym.types';
+import type { GymFormData } from '../../types/gym.types';
 import { AMENITIES } from '../../types/gym.types';
 import { CheckboxGroup, ScheduleEditor, TextArea } from '../ui';
 import { useTheme } from '../../hooks';
 
 interface FormStep3Props {
   formData: GymFormData;
-  updateField: UpdateGymFormField;
+  updateDescription: (description: GymFormData['description']) => void;
+  updateSchedule: (schedule: GymFormData['schedule']) => void;
+  updateAmenities: (amenities: GymFormData['amenities']) => void;
+  updateTrialAllowed: (trialAllowed: NonNullable<GymFormData['trial_allowed']>) => void;
+  updateSocialMedia: (field: keyof GymFormData['contact']['social_media'], value: string) => void;
 }
 
-export const FormStep3: React.FC<FormStep3Props> = ({ formData, updateField }) => {
+export const FormStep3: React.FC<FormStep3Props> = ({
+  formData,
+  updateDescription,
+  updateSchedule,
+  updateAmenities,
+  updateTrialAllowed,
+  updateSocialMedia,
+}) => {
   const { theme } = useTheme();
 
   return (
@@ -33,7 +44,7 @@ export const FormStep3: React.FC<FormStep3Props> = ({ formData, updateField }) =
           <div className="w-full lg:w-3/4">
             <TextArea
               value={formData.description}
-              onChange={(e) => updateField('description', e.target.value)}
+              onChange={(e) => updateDescription(e.target.value)}
               placeholder="Ej: Gimnasio moderno con todas las comodidades. Contamos con entrenadores certificados, clases grupales y un ambiente motivador para alcanzar tus objetivos."
               helperText=""
               maxLength={500}
@@ -64,7 +75,7 @@ export const FormStep3: React.FC<FormStep3Props> = ({ formData, updateField }) =
         >
           Configurá los días y horarios en que tu gimnasio está abierto.
         </p>
-        <ScheduleEditor schedule={formData.schedule} onChange={(schedule) => updateField('schedule', schedule)} />
+        <ScheduleEditor schedule={formData.schedule} onChange={updateSchedule} />
       </div>
 
       <div>
@@ -72,7 +83,7 @@ export const FormStep3: React.FC<FormStep3Props> = ({ formData, updateField }) =
           label="¿Qué servicios adicionales ofrecen?"
           options={AMENITIES}
           selectedValues={formData.amenities}
-          onChange={(values) => updateField('amenities', values)}
+          onChange={updateAmenities}
           helperText="Seleccioná todos los servicios que tu gimnasio ofrece"
         />
       </div>
@@ -86,7 +97,7 @@ export const FormStep3: React.FC<FormStep3Props> = ({ formData, updateField }) =
           <input
             type="checkbox"
             checked={formData.trial_allowed || false}
-            onChange={(e) => updateField('trial_allowed', e.target.checked)}
+            onChange={(e) => updateTrialAllowed(e.target.checked)}
             className="mt-1 h-5 w-5 rounded border-gray-300 text-blue-600 focus:ring-blue-500"
           />
           <div>
@@ -128,7 +139,7 @@ export const FormStep3: React.FC<FormStep3Props> = ({ formData, updateField }) =
             label="Instagram"
             type="text"
             value={formData.contact.social_media.instagram}
-            onChange={(e) => updateField('contact.social_media.instagram', e.target.value)}
+            onChange={(e) => updateSocialMedia('instagram', e.target.value)}
             placeholder="fitcenternorte"
             helperText="Solo el nombre de usuario (sin @)"
           />
@@ -136,7 +147,7 @@ export const FormStep3: React.FC<FormStep3Props> = ({ formData, updateField }) =
             label="Facebook"
             type="text"
             value={formData.contact.social_media.facebook}
-            onChange={(e) => updateField('contact.social_media.facebook', e.target.value)}
+            onChange={(e) => updateSocialMedia('facebook', e.target.value)}
             placeholder="FitCenterNorteOK"
             helperText="Nombre de la página"
           />

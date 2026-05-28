@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import type { GymFormData, DaySchedule, UpdateGymFormField } from '../types/gym.types.ts';
+import type { GymFormData, DaySchedule } from '../types/gym.types.ts';
 
 const STORAGE_KEY = 'gympoint_form_draft';
 
@@ -101,65 +101,81 @@ export const useGymForm = () => {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(formData));
   }, [formData]);
 
-  const updateField: UpdateGymFormField = (path, value) => {
-    setFormData((prev) => {
-      switch (path) {
-        case 'name':
-          return { ...prev, name: value };
-        case 'location.address':
-          return { ...prev, location: { ...prev.location, address: value } };
-        case 'location.city':
-          return { ...prev, location: { ...prev.location, city: value } };
-        case 'location.latitude':
-          return { ...prev, location: { ...prev.location, latitude: value } };
-        case 'location.longitude':
-          return { ...prev, location: { ...prev.location, longitude: value } };
-        case 'contact.email':
-          return { ...prev, contact: { ...prev.contact, email: value } };
-        case 'contact.phone':
-          return { ...prev, contact: { ...prev.contact, phone: value } };
-        case 'contact.social_media.instagram':
-          return {
-            ...prev,
-            contact: {
-              ...prev.contact,
-              social_media: { ...prev.contact.social_media, instagram: value },
-            },
-          };
-        case 'contact.social_media.facebook':
-          return {
-            ...prev,
-            contact: {
-              ...prev.contact,
-              social_media: { ...prev.contact.social_media, facebook: value },
-            },
-          };
-        case 'attributes.photos':
-          return { ...prev, attributes: { ...prev.attributes, photos: value } };
-        case 'attributes.equipment':
-          return { ...prev, attributes: { ...prev.attributes, equipment: value } };
-        case 'attributes.services':
-          return { ...prev, attributes: { ...prev.attributes, services: value } };
-        case 'attributes.rules':
-          return { ...prev, attributes: { ...prev.attributes, rules: value } };
-        case 'pricing.monthly':
-          return { ...prev, pricing: { ...prev.pricing, monthly: value } };
-        case 'pricing.weekly':
-          return { ...prev, pricing: { ...prev.pricing, weekly: value } };
-        case 'pricing.daily':
-          return { ...prev, pricing: { ...prev.pricing, daily: value } };
-        case 'description':
-          return { ...prev, description: value };
-        case 'schedule':
-          return { ...prev, schedule: value };
-        case 'amenities':
-          return { ...prev, amenities: value };
-        case 'trial_allowed':
-          return { ...prev, trial_allowed: value };
-        default:
-          return prev;
-      }
-    });
+  const updateName = (name: GymFormData['name']) => {
+    setFormData((prev) => ({ ...prev, name }));
+  };
+
+  const updateLocation = (location: GymFormData['location']) => {
+    setFormData((prev) => ({ ...prev, location }));
+  };
+
+  const updateContactEmail = (email: GymFormData['contact']['email']) => {
+    setFormData((prev) => ({ ...prev, contact: { ...prev.contact, email } }));
+  };
+
+  const updateContactPhone = (phone: GymFormData['contact']['phone']) => {
+    setFormData((prev) => ({ ...prev, contact: { ...prev.contact, phone } }));
+  };
+
+  const updateSocialMedia = (
+    field: keyof GymFormData['contact']['social_media'],
+    value: string
+  ) => {
+    setFormData((prev) => ({
+      ...prev,
+      contact: {
+        ...prev.contact,
+        social_media: {
+          ...prev.contact.social_media,
+          [field]: value,
+        },
+      },
+    }));
+  };
+
+  const updatePhotos = (photos: GymFormData['attributes']['photos']) => {
+    setFormData((prev) => ({ ...prev, attributes: { ...prev.attributes, photos } }));
+  };
+
+  const updateEquipment = (equipment: GymFormData['attributes']['equipment']) => {
+    setFormData((prev) => ({ ...prev, attributes: { ...prev.attributes, equipment } }));
+  };
+
+  const updateServices = (services: GymFormData['attributes']['services']) => {
+    setFormData((prev) => ({ ...prev, attributes: { ...prev.attributes, services } }));
+  };
+
+  const updateRules = (rules: GymFormData['attributes']['rules']) => {
+    setFormData((prev) => ({ ...prev, attributes: { ...prev.attributes, rules } }));
+  };
+
+  const updatePricing = (
+    field: keyof GymFormData['pricing'],
+    value: number | null
+  ) => {
+    setFormData((prev) => ({
+      ...prev,
+      pricing: {
+        ...prev.pricing,
+        [field]: value,
+      },
+    }));
+  };
+
+  const updateDescription = (description: GymFormData['description']) => {
+    setFormData((prev) => ({ ...prev, description }));
+  };
+
+  const updateSchedule = (schedule: GymFormData['schedule']) => {
+    setFormData((prev) => ({ ...prev, schedule }));
+  };
+
+  const updateAmenities = (amenities: GymFormData['amenities']) => {
+    setFormData((prev) => ({ ...prev, amenities }));
+  };
+
+  const updateTrialAllowed = (trial_allowed: NonNullable<GymFormData['trial_allowed']>) => {
+    setFormData((prev) => ({ ...prev, trial_allowed }));
   };
 
   const isStep1Complete = () => {
@@ -184,7 +200,20 @@ export const useGymForm = () => {
 
   return {
     formData,
-    updateField,
+    updateName,
+    updateLocation,
+    updateContactEmail,
+    updateContactPhone,
+    updateSocialMedia,
+    updatePhotos,
+    updateEquipment,
+    updateServices,
+    updateRules,
+    updatePricing,
+    updateDescription,
+    updateSchedule,
+    updateAmenities,
+    updateTrialAllowed,
     currentStep,
     setCurrentStep,
     isStep1Complete,

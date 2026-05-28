@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import mapboxgl from 'mapbox-gl';
+import * as mapboxgl from 'mapbox-gl';
 import MapboxGeocoder from '@mapbox/mapbox-gl-geocoder';
 import { useTheme } from '../../hooks';
 import { Input } from './Input';
@@ -63,9 +63,6 @@ const rawToken = (import.meta.env.VITE_MAPBOX_ACCESS_TOKEN || '').trim();
 const tokenMatch = rawToken.match(/(pk\.[A-Za-z0-9._-]+)/);
 const cleanedToken = tokenMatch ? tokenMatch[1] : '';
 const hasValidToken = cleanedToken.startsWith('pk.');
-if (hasValidToken) {
-  mapboxgl.accessToken = cleanedToken;
-}
 
 export const LocationInput: React.FC<LocationInputProps> = ({
   address,
@@ -105,7 +102,7 @@ export const LocationInput: React.FC<LocationInputProps> = ({
     try {
       if (!mapAvailable) return null;
       const response = await fetch(
-        `https://api.mapbox.com/geocoding/v5/mapbox.places/${lng},${lat}.json?access_token=${mapboxgl.accessToken}&language=es&country=ar`
+        `https://api.mapbox.com/geocoding/v5/mapbox.places/${lng},${lat}.json?access_token=${cleanedToken}&language=es&country=ar`
       );
       const data = (await response.json()) as MapboxReverseResponse;
 
@@ -337,6 +334,7 @@ export const LocationInput: React.FC<LocationInputProps> = ({
         ? [latestLocationRef.current.longitude, latestLocationRef.current.latitude]
         : [-60.6393, -32.9468],
       zoom: 13,
+      accessToken: cleanedToken,
       performanceMetricsCollection: false,
     });
 
@@ -344,7 +342,7 @@ export const LocationInput: React.FC<LocationInputProps> = ({
 
     try {
       geocoder.current = new MapboxGeocoder({
-        accessToken: mapboxgl.accessToken!,
+        accessToken: cleanedToken,
         mapboxgl,
         placeholder: 'Buscar dirección del gimnasio...',
         countries: 'ar',

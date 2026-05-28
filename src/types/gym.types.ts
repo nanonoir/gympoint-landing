@@ -42,36 +42,6 @@ export interface DaySchedule {
   is_open: boolean;
 }
 
-export interface GymFormFieldValueMap {
-  name: GymFormData['name'];
-  'location.address': GymFormData['location']['address'];
-  'location.city': GymFormData['location']['city'];
-  'location.latitude': GymFormData['location']['latitude'];
-  'location.longitude': GymFormData['location']['longitude'];
-  'contact.email': GymFormData['contact']['email'];
-  'contact.phone': GymFormData['contact']['phone'];
-  'contact.social_media.instagram': GymFormData['contact']['social_media']['instagram'];
-  'contact.social_media.facebook': GymFormData['contact']['social_media']['facebook'];
-  'attributes.photos': GymFormData['attributes']['photos'];
-  'attributes.equipment': GymFormData['attributes']['equipment'];
-  'attributes.services': GymFormData['attributes']['services'];
-  'attributes.rules': GymFormData['attributes']['rules'];
-  'pricing.monthly': GymFormData['pricing']['monthly'];
-  'pricing.weekly': GymFormData['pricing']['weekly'];
-  'pricing.daily': GymFormData['pricing']['daily'];
-  description: GymFormData['description'];
-  schedule: GymFormData['schedule'];
-  amenities: GymFormData['amenities'];
-  trial_allowed: NonNullable<GymFormData['trial_allowed']>;
-}
-
-export type GymFormFieldPath = keyof GymFormFieldValueMap;
-
-export type UpdateGymFormField = <Path extends GymFormFieldPath>(
-  path: Path,
-  value: GymFormFieldValueMap[Path]
-) => void;
-
 export const TRAINING_TYPES = [
   'Pesas',
   'Funcional',

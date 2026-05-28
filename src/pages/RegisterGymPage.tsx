@@ -8,7 +8,27 @@ import { FormStep1, FormStep2, FormStep3 } from '../components/form';
 export const RegisterGymPage = () => {
   const navigate = useNavigate();
   const { theme } = useTheme();
-  const { formData, updateField, currentStep, setCurrentStep, isStep1Complete, clearDraft } = useGymForm();
+  const {
+    formData,
+    updateName,
+    updateLocation,
+    updateContactEmail,
+    updateContactPhone,
+    updateSocialMedia,
+    updatePhotos,
+    updateEquipment,
+    updateServices,
+    updateRules,
+    updatePricing,
+    updateDescription,
+    updateSchedule,
+    updateAmenities,
+    updateTrialAllowed,
+    currentStep,
+    setCurrentStep,
+    isStep1Complete,
+    clearDraft,
+  } = useGymForm();
 
   const {
     isSubmitting,
@@ -119,7 +139,13 @@ export const RegisterGymPage = () => {
                 >
                   Esta información es obligatoria para crear el perfil de tu gimnasio.
                 </p>
-                <FormStep1 formData={formData} updateField={updateField} />
+                <FormStep1
+                  formData={formData}
+                  updateName={updateName}
+                  updateLocation={updateLocation}
+                  updateContactEmail={updateContactEmail}
+                  updateContactPhone={updateContactPhone}
+                />
               </motion.div>
             )}
 
@@ -141,7 +167,14 @@ export const RegisterGymPage = () => {
                 >
                   Esta información ayuda a los usuarios a tomar decisiones.
                 </p>
-                <FormStep2 formData={formData} updateField={updateField} />
+                <FormStep2
+                  formData={formData}
+                  updatePhotos={updatePhotos}
+                  updateEquipment={updateEquipment}
+                  updateServices={updateServices}
+                  updateRules={updateRules}
+                  updatePricing={updatePricing}
+                />
               </motion.div>
             )}
 
@@ -163,7 +196,14 @@ export const RegisterGymPage = () => {
                 >
                   Información complementaria para destacarte.
                 </p>
-                <FormStep3 formData={formData} updateField={updateField} />
+                <FormStep3
+                  formData={formData}
+                  updateDescription={updateDescription}
+                  updateSchedule={updateSchedule}
+                  updateAmenities={updateAmenities}
+                  updateTrialAllowed={updateTrialAllowed}
+                  updateSocialMedia={updateSocialMedia}
+                />
               </motion.div>
             )}
           </AnimatePresence>
