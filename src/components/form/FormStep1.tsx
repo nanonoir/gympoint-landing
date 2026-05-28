@@ -1,12 +1,12 @@
 import { useState } from 'react';
 import validator from 'validator';
 import { Input } from '../ui/Input';
-import type { GymFormData } from '../../types/gym.types';
+import type { GymFormData, UpdateGymFormField } from '../../types/gym.types';
 import { LocationInput } from '../ui/LocationInput';
 
 interface FormStep1Props {
   formData: GymFormData;
-  updateField: (path: string, value: any) => void;
+  updateField: UpdateGymFormField;
 }
 
 export const FormStep1: React.FC<FormStep1Props> = ({ formData, updateField }) => {

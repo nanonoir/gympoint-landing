@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import mapboxgl from 'mapbox-gl';
 import MapboxGeocoder from '@mapbox/mapbox-gl-geocoder';
 import { useTheme } from '../../hooks';
@@ -10,16 +10,57 @@ interface LocationInputProps {
   city: string;
   latitude: number | null;
   longitude: number | null;
-  onLocationChange: (data: {
-    address: string;
-    city: string;
-    latitude: number | null;
-    longitude: number | null;
-  }) => void;
+  onLocationChange: (data: LocationData) => void;
 }
 
+interface LocationData {
+  address: string;
+  city: string;
+  latitude: number | null;
+  longitude: number | null;
+}
+
+interface MapboxContextItem {
+  id: string;
+  text: string;
+}
+
+interface MapboxReverseFeature {
+  place_name: string;
+  context?: MapboxContextItem[];
+}
+
+interface MapboxReverseResponse {
+  features?: MapboxReverseFeature[];
+}
+
+interface NominatimSearchResult {
+  display_name?: string;
+  lat?: string;
+  lon?: string;
+  address?: {
+    city?: string;
+    town?: string;
+    village?: string;
+  };
+}
+
+const getErrorMessage = (error: unknown) => {
+  return error instanceof Error ? error.message : String(error);
+};
+
+const findCityContext = (context?: MapboxContextItem[]) => {
+  return context?.find((item) => item.id.includes('place') || item.id.includes('locality'));
+};
+
+const getMapStyle = (theme: 'light' | 'dark') => {
+  return theme === 'light'
+    ? 'mapbox://styles/mapbox/streets-v12'
+    : 'mapbox://styles/mapbox/dark-v11';
+};
+
 const rawToken = (import.meta.env.VITE_MAPBOX_ACCESS_TOKEN || '').trim();
-const tokenMatch = rawToken.match(/(pk\.[A-Za-z0-9\._-]+)/);
+const tokenMatch = rawToken.match(/(pk\.[A-Za-z0-9._-]+)/);
 const cleanedToken = tokenMatch ? tokenMatch[1] : '';
 const hasValidToken = cleanedToken.startsWith('pk.');
 if (hasValidToken) {
@@ -42,36 +83,51 @@ export const LocationInput: React.FC<LocationInputProps> = ({
   const [locationError, setLocationError] = useState<string>('');
   const [mapAvailable, setMapAvailable] = useState<boolean>(hasValidToken);
   const [manualGeocodeLoading, setManualGeocodeLoading] = useState(false);
+  const latestLocationRef = useRef({
+    city,
+    latitude,
+    longitude,
+    onLocationChange,
+    theme,
+  });
 
-  const getAddressFromCoordinates = async (lng: number, lat: number) => {
+  useEffect(() => {
+    latestLocationRef.current = {
+      city,
+      latitude,
+      longitude,
+      onLocationChange,
+      theme,
+    };
+  }, [city, latitude, longitude, onLocationChange, theme]);
+
+  const getAddressFromCoordinates = useCallback(async (lng: number, lat: number) => {
     try {
       if (!mapAvailable) return null;
       const response = await fetch(
         `https://api.mapbox.com/geocoding/v5/mapbox.places/${lng},${lat}.json?access_token=${mapboxgl.accessToken}&language=es&country=ar`
       );
-      const data = await response.json();
+      const data = (await response.json()) as MapboxReverseResponse;
 
       if (data.features && data.features.length > 0) {
         const result = data.features[0];
-        const cityContext = result.context?.find((c: any) =>
-          c.id.includes('place') || c.id.includes('locality')
-        );
+        const cityContext = findCityContext(result.context);
 
         return {
           address: result.place_name,
-          city: cityContext?.text || city,
+          city: cityContext?.text || latestLocationRef.current.city,
         };
       }
       return null;
-    } catch (error: any) {
-      console.error('Error getting address:', error?.message || error);
+    } catch (error: unknown) {
+      console.error('Error getting address:', getErrorMessage(error));
       setLocationError('No pudimos obtener la dirección. Completa los datos manualmente.');
       setMapAvailable(false);
       return null;
     }
-  };
+  }, [mapAvailable]);
 
-  const geocodeAddressString = async (fullAddress: string) => {
+  const geocodeAddressString = useCallback(async (fullAddress: string) => {
     const encoded = encodeURIComponent(fullAddress);
     try {
       const resp = await fetch(
@@ -86,22 +142,22 @@ export const LocationInput: React.FC<LocationInputProps> = ({
         setLocationError('No pudimos geocodificar la dirección. Verificá los datos o completá lat/long manualmente.');
         return null;
       }
-      const data = await resp.json();
+      const data = (await resp.json()) as NominatimSearchResult[];
       const hit = data?.[0];
       if (!hit) return null;
 
       return {
         address: hit.display_name || fullAddress,
-        city: hit.address?.city || hit.address?.town || hit.address?.village || city || '',
+        city: hit.address?.city || hit.address?.town || hit.address?.village || latestLocationRef.current.city || '',
         latitude: hit.lat ? Number(hit.lat) : null,
         longitude: hit.lon ? Number(hit.lon) : null,
       };
-    } catch (err: any) {
-      console.error('Error geocoding manual address:', err?.message || err);
+    } catch (err: unknown) {
+      console.error('Error geocoding manual address:', getErrorMessage(err));
       setLocationError('No pudimos geocodificar la dirección. Verificá los datos o completá lat/long manualmente.');
       return null;
     }
-  };
+  }, []);
 
   const handleManualGeocode = async () => {
     const fullAddress = [address, city].filter(Boolean).join(', ');
@@ -121,7 +177,7 @@ export const LocationInput: React.FC<LocationInputProps> = ({
     setManualGeocodeLoading(false);
   };
 
-  const createMarker = (lng: number, lat: number, addDragHandler: boolean = true) => {
+  const createMarker = useCallback((lng: number, lat: number, addDragHandler: boolean = true) => {
     if (marker.current) {
       marker.current.remove();
     }
@@ -152,7 +208,7 @@ export const LocationInput: React.FC<LocationInputProps> = ({
         const addressData = await getAddressFromCoordinates(lngLat.lng, lngLat.lat);
 
         if (addressData) {
-          onLocationChange({
+          latestLocationRef.current.onLocationChange({
             address: addressData.address,
             city: addressData.city,
             latitude: lngLat.lat,
@@ -161,9 +217,9 @@ export const LocationInput: React.FC<LocationInputProps> = ({
         }
       });
     }
-  };
+  }, [getAddressFromCoordinates]);
 
-  const handleMapClick = async (e: mapboxgl.MapMouseEvent) => {
+  const handleMapClick = useCallback(async (e: mapboxgl.MapMouseEvent) => {
     const { lng, lat } = e.lngLat;
 
     createMarker(lng, lat);
@@ -171,14 +227,35 @@ export const LocationInput: React.FC<LocationInputProps> = ({
     const addressData = await getAddressFromCoordinates(lng, lat);
 
     if (addressData) {
-      onLocationChange({
+      latestLocationRef.current.onLocationChange({
         address: addressData.address,
         city: addressData.city,
         latitude: lat,
         longitude: lng,
       });
     }
-  };
+  }, [createMarker, getAddressFromCoordinates]);
+
+  const handleGeocoderResult = useCallback((e: { result: MapboxGeocoder.Result }) => {
+    const result = e.result;
+    const [lng, lat] = result.geometry.coordinates;
+
+    if (typeof lng !== 'number' || typeof lat !== 'number') {
+      return;
+    }
+
+    const cityContext = findCityContext(result.context as MapboxContextItem[] | undefined);
+    const extractedCity = cityContext?.text || latestLocationRef.current.city;
+
+    createMarker(lng, lat);
+
+    latestLocationRef.current.onLocationChange({
+      address: result.place_name,
+      city: extractedCity,
+      latitude: lat,
+      longitude: lng,
+    });
+  }, [createMarker]);
 
   const getCurrentLocation = () => {
     if (!navigator.geolocation) {
@@ -207,7 +284,7 @@ export const LocationInput: React.FC<LocationInputProps> = ({
 
         const addressData = await getAddressFromCoordinates(lng, lat);
         if (addressData) {
-          onLocationChange({
+          latestLocationRef.current.onLocationChange({
             address: addressData.address,
             city: addressData.city,
             latitude: lat,
@@ -255,10 +332,10 @@ export const LocationInput: React.FC<LocationInputProps> = ({
 
     map.current = new mapboxgl.Map({
       container: mapContainer.current,
-      style: theme === 'light'
-        ? 'mapbox://styles/mapbox/streets-v12'
-        : 'mapbox://styles/mapbox/dark-v11',
-      center: longitude && latitude ? [longitude, latitude] : [-60.6393, -32.9468],
+      style: getMapStyle(latestLocationRef.current.theme),
+      center: latestLocationRef.current.longitude && latestLocationRef.current.latitude
+        ? [latestLocationRef.current.longitude, latestLocationRef.current.latitude]
+        : [-60.6393, -32.9468],
       zoom: 13,
       performanceMetricsCollection: false,
     });
@@ -268,48 +345,31 @@ export const LocationInput: React.FC<LocationInputProps> = ({
     try {
       geocoder.current = new MapboxGeocoder({
         accessToken: mapboxgl.accessToken!,
-        mapboxgl: mapboxgl as any,
+        mapboxgl,
         placeholder: 'Buscar dirección del gimnasio...',
         countries: 'ar',
         language: 'es',
         marker: false,
       });
 
-      map.current.addControl(geocoder.current as any);
+      map.current.addControl(geocoder.current);
 
-      geocoder.current.on('result', (e: any) => {
-        const result = e.result;
-        const coords = result.geometry.coordinates;
-
-        const cityContext = result.context?.find((c: any) =>
-          c.id.includes('place') || c.id.includes('locality')
-        );
-        const extractedCity = cityContext?.text || city;
-
-        createMarker(coords[0], coords[1]);
-
-        onLocationChange({
-          address: result.place_name,
-          city: extractedCity,
-          latitude: coords[1],
-          longitude: coords[0],
-        });
-      });
-    } catch (err: any) {
-      console.error('Error inicializando geocoder:', err?.message || err);
+      geocoder.current.on('result', handleGeocoderResult);
+    } catch (err: unknown) {
+      console.error('Error inicializando geocoder:', getErrorMessage(err));
       setLocationError('No pudimos cargar el buscador de direcciones. Completa los datos manualmente.');
       setMapAvailable(false);
       return;
     }
 
-    if (latitude && longitude) {
-      createMarker(longitude, latitude);
+    if (latestLocationRef.current.latitude && latestLocationRef.current.longitude) {
+      createMarker(latestLocationRef.current.longitude, latestLocationRef.current.latitude);
     }
 
     map.current.on('click', handleMapClick);
 
     map.current.on('zoom', () => {
-      if (marker.current && latitude && longitude) {
+      if (marker.current && latestLocationRef.current.latitude && latestLocationRef.current.longitude) {
         const markerLngLat = marker.current.getLngLat();
         const bounds = map.current!.getBounds();
 
@@ -325,14 +385,12 @@ export const LocationInput: React.FC<LocationInputProps> = ({
         map.current = null;
       }
     };
-  }, [mapAvailable]);
+  }, [createMarker, handleGeocoderResult, handleMapClick, mapAvailable]);
 
   useEffect(() => {
     if (!map.current) return;
 
-    const newStyle = theme === 'light'
-      ? 'mapbox://styles/mapbox/streets-v12'
-      : 'mapbox://styles/mapbox/dark-v11';
+    const newStyle = getMapStyle(theme);
 
     const center = map.current.getCenter();
     const zoom = map.current.getZoom();
@@ -343,11 +401,11 @@ export const LocationInput: React.FC<LocationInputProps> = ({
       map.current!.setCenter(center);
       map.current!.setZoom(zoom);
 
-      if (latitude && longitude) {
-        createMarker(longitude, latitude);
+      if (latestLocationRef.current.latitude && latestLocationRef.current.longitude) {
+        createMarker(latestLocationRef.current.longitude, latestLocationRef.current.latitude);
       }
     });
-  }, [theme]);
+  }, [createMarker, theme]);
 
   useEffect(() => {
     const resizeObserver = new ResizeObserver(() => {

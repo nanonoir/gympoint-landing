@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import type { GymFormData, DaySchedule } from '../types/gym.types.ts';
+import type { GymFormData, DaySchedule, UpdateGymFormField } from '../types/gym.types.ts';
 
 const STORAGE_KEY = 'gympoint_form_draft';
 
@@ -101,19 +101,64 @@ export const useGymForm = () => {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(formData));
   }, [formData]);
 
-  const updateField = (path: string, value: any) => {
+  const updateField: UpdateGymFormField = (path, value) => {
     setFormData((prev) => {
-      const keys = path.split('.');
-      const updated: any = { ...prev };
-      let current: any = updated;
-
-      for (let i = 0; i < keys.length - 1; i++) {
-        current[keys[i]] = { ...current[keys[i]] };
-        current = current[keys[i]];
+      switch (path) {
+        case 'name':
+          return { ...prev, name: value };
+        case 'location.address':
+          return { ...prev, location: { ...prev.location, address: value } };
+        case 'location.city':
+          return { ...prev, location: { ...prev.location, city: value } };
+        case 'location.latitude':
+          return { ...prev, location: { ...prev.location, latitude: value } };
+        case 'location.longitude':
+          return { ...prev, location: { ...prev.location, longitude: value } };
+        case 'contact.email':
+          return { ...prev, contact: { ...prev.contact, email: value } };
+        case 'contact.phone':
+          return { ...prev, contact: { ...prev.contact, phone: value } };
+        case 'contact.social_media.instagram':
+          return {
+            ...prev,
+            contact: {
+              ...prev.contact,
+              social_media: { ...prev.contact.social_media, instagram: value },
+            },
+          };
+        case 'contact.social_media.facebook':
+          return {
+            ...prev,
+            contact: {
+              ...prev.contact,
+              social_media: { ...prev.contact.social_media, facebook: value },
+            },
+          };
+        case 'attributes.photos':
+          return { ...prev, attributes: { ...prev.attributes, photos: value } };
+        case 'attributes.equipment':
+          return { ...prev, attributes: { ...prev.attributes, equipment: value } };
+        case 'attributes.services':
+          return { ...prev, attributes: { ...prev.attributes, services: value } };
+        case 'attributes.rules':
+          return { ...prev, attributes: { ...prev.attributes, rules: value } };
+        case 'pricing.monthly':
+          return { ...prev, pricing: { ...prev.pricing, monthly: value } };
+        case 'pricing.weekly':
+          return { ...prev, pricing: { ...prev.pricing, weekly: value } };
+        case 'pricing.daily':
+          return { ...prev, pricing: { ...prev.pricing, daily: value } };
+        case 'description':
+          return { ...prev, description: value };
+        case 'schedule':
+          return { ...prev, schedule: value };
+        case 'amenities':
+          return { ...prev, amenities: value };
+        case 'trial_allowed':
+          return { ...prev, trial_allowed: value };
+        default:
+          return prev;
       }
-
-      current[keys[keys.length - 1]] = value;
-      return updated;
     });
   };
 

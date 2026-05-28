@@ -1,5 +1,6 @@
 export * from './useTheme'
 export * from './useContactForm'
 export * from './useScrollDirection'
+export * from './useLockBodyScroll'
 export * from './useGymForm'
 export * from './useGymFormSubmit'

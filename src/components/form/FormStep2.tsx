@@ -1,12 +1,12 @@
 import { Input } from '../ui/Input';
-import type { GymFormData } from '../../types/gym.types';
+import type { GymFormData, UpdateGymFormField } from '../../types/gym.types';
 import { TRAINING_TYPES } from '../../types/gym.types';
 import { useTheme } from '../../hooks';
 import { PhotoUploader, TagInput, EquipmentInput } from '../ui';
 
 interface FormStep2Props {
   formData: GymFormData;
-  updateField: (path: string, value: any) => void;
+  updateField: UpdateGymFormField;
 }
 
 export const FormStep2: React.FC<FormStep2Props> = ({ formData, updateField }) => {

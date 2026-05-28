@@ -3,7 +3,7 @@ import { Button, Logo } from "../ui"
 import { ThemeSwitcher } from "../ui"
 import { useEffect, useState } from "react";
 import { closeMenuIcon, menuIcon } from "../../assets/imgs";
-import { useTheme } from "../../hooks";
+import { useLockBodyScroll, useTheme } from "../../hooks";
 import { Container } from "./Container";
 import { useScrollDirection } from "../../hooks/useScrollDirection";
 import { motion, AnimatePresence } from "framer-motion";
@@ -22,6 +22,9 @@ export const Header = () => {
     const scrollDirection = useScrollDirection();
     const [isMenuOpen, setIsMenuOpen] = useState(false);
     const [isAtTop, setIsAtTop] = useState(true);
+
+    useLockBodyScroll(isMenuOpen);
+
     const closeMenuDelayed = () => {
         setTimeout(() => {
             closeMenu();

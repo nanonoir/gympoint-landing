@@ -1,12 +1,12 @@
 import { Input } from '../ui/Input';
-import type { GymFormData } from '../../types/gym.types';
+import type { GymFormData, UpdateGymFormField } from '../../types/gym.types';
 import { AMENITIES } from '../../types/gym.types';
 import { CheckboxGroup, ScheduleEditor, TextArea } from '../ui';
 import { useTheme } from '../../hooks';
 
 interface FormStep3Props {
   formData: GymFormData;
-  updateField: (path: string, value: any) => void;
+  updateField: UpdateGymFormField;
 }
 
 export const FormStep3: React.FC<FormStep3Props> = ({ formData, updateField }) => {

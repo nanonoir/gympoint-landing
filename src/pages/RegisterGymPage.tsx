@@ -264,7 +264,7 @@ export const RegisterGymPage = () => {
                     theme === 'light' ? 'text-gray-700' : 'text-gray-300'
                   }`}
                 >
-                  Hemos recibido la información de <strong>{formData.name}</strong>. Revisaremos la solicitud y te
+                  Hemos recibido la información del Gimnasio. Revisaremos la solicitud y te
                   contactaremos pronto por los datos cargados en el formulario.
                 </p>
                 <Button onClick={handleSuccessModalClose}>Volver al Inicio</Button>
